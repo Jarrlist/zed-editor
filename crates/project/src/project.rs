@@ -463,6 +463,7 @@ pub enum InlayId {
     Hint(usize),
     Color(usize),
     ReplResult(usize),
+    Helix(usize),
 }
 
 impl InlayId {
@@ -473,6 +474,7 @@ impl InlayId {
             Self::Hint(id) => *id,
             Self::Color(id) => *id,
             Self::ReplResult(id) => *id,
+            Self::Helix(id) => *id,
         }
     }
 }

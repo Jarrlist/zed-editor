@@ -147,6 +147,7 @@ pub enum Operator {
         replaced_char: Option<char>,
     },
     HelixSurroundDelete,
+    HelixJumpToWord,
 }
 
 #[derive(Default, Clone, Debug)]
@@ -240,6 +241,8 @@ pub struct VimGlobals {
     pub focused_vim: Option<WeakEntity<Vim>>,
 
     pub marks: HashMap<EntityId, Entity<MarksState>>,
+
+    pub active_helix_jump: Option<crate::helix::jump::HelixJumpToWordState>,
 }
 
 pub struct MarksState {
@@ -1052,6 +1055,7 @@ impl Operator {
             Operator::HelixSurroundAdd => "helix_ms",
             Operator::HelixSurroundReplace { .. } => "helix_mr",
             Operator::HelixSurroundDelete => "helix_md",
+            Operator::HelixJumpToWord => "helix_gw",
         }
     }
 
@@ -1131,6 +1135,7 @@ impl Operator {
             Operator::HelixSurroundAdd
             | Operator::HelixSurroundReplace { .. }
             | Operator::HelixSurroundDelete => true,
+            Operator::HelixJumpToWord => true,
         }
     }
 
@@ -1176,6 +1181,7 @@ impl Operator {
             | Operator::RecordRegister
             | Operator::ReplayRegister
             | Operator::HelixMatch => false,
+            Operator::HelixJumpToWord => false,
         }
     }
 }

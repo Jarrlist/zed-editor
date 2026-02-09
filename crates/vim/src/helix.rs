@@ -1,5 +1,6 @@
 mod boundary;
 mod duplicate;
+pub mod jump;
 mod object;
 mod paste;
 mod select;
@@ -57,6 +58,8 @@ actions!(
         HelixSelectNext,
         /// Select the previous match for the current search query.
         HelixSelectPrevious,
+        /// Jump to a two-character label.
+        PushHelixJumpToWord,
     ]
 );
 
@@ -81,6 +84,14 @@ pub fn register(editor: &mut Editor, cx: &mut Context<Vim>) {
     Vim::action(editor, cx, Vim::helix_substitute_no_yank);
     Vim::action(editor, cx, Vim::helix_select_next);
     Vim::action(editor, cx, Vim::helix_select_previous);
+    Vim::action(
+        editor,
+        cx,
+        |vim, _: &PushHelixJumpToWord, window, cx| {
+            vim.clear_operator(window, cx);
+            vim.start_helix_jump_to_word(window, cx);
+        },
+    );
     Vim::action(editor, cx, |vim, _: &PushHelixSurroundAdd, window, cx| {
         vim.clear_operator(window, cx);
         vim.push_operator(Operator::HelixSurroundAdd, window, cx);
